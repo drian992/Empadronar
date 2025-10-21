@@ -133,6 +133,25 @@ class AdministradorController extends Controller
         ]);
     }
 
+    public function borrar(int $usuario): RedirectResponse
+    {
+        $registro = Usuario::withTrashed()->findOrFail($usuario);
+
+        if ($registro->trashed()) {
+            $registro->forceDelete();
+
+            return Redirect::route('administrador.usuarios.index')->with('alerta', [
+                'tipo' => 'success',
+                'mensaje' => 'El usuario se eliminó de forma definitiva.',
+            ]);
+        }
+
+        return Redirect::route('administrador.usuarios.index')->with('alerta', [
+            'tipo' => 'info',
+            'mensaje' => 'El usuario seleccionado sigue activo. Primero debe eliminarlo.',
+        ]);
+    }
+
     public function exportarCsv(): StreamedResponse
     {
         $usuarios = Usuario::orderBy('nombre_apellido')->get();
