@@ -32,5 +32,6 @@ Route::middleware('admin')->group(function () {
     Route::put('/administrador/usuarios/{usuario}', [AdministradorController::class, 'actualizar'])->name('administrador.usuarios.actualizar');
     Route::delete('/administrador/usuarios/{usuario}', [AdministradorController::class, 'eliminar'])->name('administrador.usuarios.eliminar');
     Route::patch('/administrador/usuarios/{usuario}/restaurar', [AdministradorController::class, 'restaurar'])->name('administrador.usuarios.restaurar');
+    Route::delete('/administrador/usuarios/{usuario}/borrar', [AdministradorController::class, 'borrar'])->name('administrador.usuarios.borrar');
     Route::get('/administrador/usuarios/exportar', [AdministradorController::class, 'exportarCsv'])->name('administrador.usuarios.exportar');
 });

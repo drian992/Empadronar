@@ -87,12 +87,20 @@
                             <td>{{ $usuarioEliminado->correo_electronico }}</td>
                             <td>{{ optional($usuarioEliminado->deleted_at)->format('d/m/Y H:i') }}</td>
                             <td class="text-end">
-                                <form action="{{ route('administrador.usuarios.restaurar', $usuarioEliminado->id) }}" method="POST"
-                                      onsubmit="return confirm('¿Confirma que desea restaurar este registro?');">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="btn btn-sm btn-outline-success">Restaurar</button>
-                                </form>
+                                <div class="d-inline-flex gap-2">
+                                    <form action="{{ route('administrador.usuarios.restaurar', $usuarioEliminado->id) }}" method="POST" class="d-inline"
+                                          onsubmit="return confirm('¿Confirma que desea restaurar este registro?');">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Restaurar</button>
+                                    </form>
+                                    <form action="{{ route('administrador.usuarios.borrar', $usuarioEliminado->id) }}" method="POST" class="d-inline"
+                                          onsubmit="return confirm('¿Confirma que desea eliminarlo de forma definitiva?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
